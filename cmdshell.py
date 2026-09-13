@@ -176,10 +176,23 @@ def cmd(comm):
 
     elif comm[0] == '':
         pass
-
-    # In delevery
-    elif (comm[0] + '.py') in os.listdir(maindir + '/run/'):
-        subprocess.run([py_name] + [comm_dir + comm[0] + '.py'] + comm[1:], shell=False)
+    
+    # If included core utlis enabled?
+    elif mark_anal("@incl_core_utils@") == "True": # Yes
+        # In delevery
+        if (comm[0] + '.py') in os.listdir(maindir + '/run/'):
+            subprocess.run([py_name] + [comm_dir + comm[0] + '.py'] + comm[1:], shell=False)
+        # Other
+        elif comm[0] != 'help':
+            try:
+                subprocess.run(comm, shell=False)
+                os.chdir(cudir)
+            except Exception as err:
+                print([False, err])
+        return 0
+    
+    elif comm[0] == "cd":
+        subprocess.run([py_name] + [comm_dir + "cd.py"] + [' '.join(comm[1:])], shell=False)
 
     # Other
     elif comm[0] != 'help':
