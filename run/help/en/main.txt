@@ -22,6 +22,7 @@ Built in Commands with syntax:
     calc [expr]             - evaluate python3 expression
     cat [path]              - show utf-8 file content
     cat16 [path]            - show utf-16 file content
-    
+    source [path]           - run moon_shell script
+
 More detial help reference about * commands you can find here:
     help [commmand]

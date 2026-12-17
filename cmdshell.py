@@ -3,7 +3,7 @@ import os
 import sys
 import platform
 
-maindir = os.getcwd()
+maindir = os.path.abspath(__file__)[:os.path.abspath(__file__).replace("\\", "/").rfind("/")]
 last = maindir
 agrm = sys.argv[1:]
 alias_name = []
@@ -82,7 +82,6 @@ def find_python_executable() -> str:
     return 'python'
 
 py_name = find_python_executable()
-print(f"[DEBUG] Имя интерпретатора определено как: {py_name}")
 
 def msh_file(path):
     try:
@@ -143,9 +142,16 @@ def cmd(comm):
         coms = (alias_commands[alias_name.index(comm[0])]+' '.join(comm[1:])).split(' & ')
         for i in coms:
             for j in i.split(" && "):
-                cmdanal(j)
-
-     # Built in commands
+                cmd(j)
+    
+    elif comm[0] == "aa17moon444":
+        print("""Ну привет, ты на серьёзе полез в код?
+        Давно таких не видел...
+        
+        Или ты нашёл этот прикол в Интернете?
+        Как-бы не так, всё равно молодец""")
+     
+    # Built in commands
 
     elif comm[0] == 'mark':
         try:
@@ -171,8 +177,25 @@ def cmd(comm):
         sys.exit()
 
     elif comm[0] == 'root':
-        subprocess.run(['sudo']+ [py_name] + [f'{get_me()}/cmdshell.py'], shell=False)
-        sys.exit()
+        if os.name == "nt":
+            import ctypes
+            script = f"{maindir}\\cmdshell.py"
+            args = [script, *comm[1:]]
+            parameters = subprocess.list2cmdline(args)
+
+            result = ctypes.windll.shell32.ShellExecuteW(
+                None,
+                "runas",
+                py_name,
+                parameters,
+                maindir,
+                    1,
+            )
+
+            if result <= 32:
+                print(f"Error running root: {result}")
+        else:
+            subprocess.run(['su'] + ['-c'] + [f"{py_name} {maindir}/cmdshell.py {' '.join(comm[1:])}"], shell=False)
 
     elif comm[0] == '':
         pass
@@ -182,6 +205,10 @@ def cmd(comm):
         # In delevery
         if (comm[0] + '.py') in os.listdir(maindir + '/run/'):
             subprocess.run([py_name] + [comm_dir + comm[0] + '.py'] + comm[1:], shell=False)
+        
+        elif comm[0] == "source":
+            msh_file(" ".join(comm[1:]))
+        
         # Other
         elif comm[0] != 'help':
             try:
@@ -193,6 +220,9 @@ def cmd(comm):
     
     elif comm[0] == "cd":
         subprocess.run([py_name] + [comm_dir + "cd.py"] + [' '.join(comm[1:])], shell=False)
+    
+    elif comm[0] == "source":
+        msh_file(" ".join(comm[1:]))
 
     # Other
     elif comm[0] != 'help':
