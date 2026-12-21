@@ -3,4 +3,8 @@ mark add .. os.getcwd()[:os.getcwd().rfind("/")+1]
 mark add home get_homedir()
 mark add ps1 f"\033[1;34m{os.getcwd()}\033[1;32m $ \033[0m"
 mark add incl_core_utils True
+mark add sys platform.platform()
+mark add sys.platform platform.system()
+mark add sys.machine platform.machine()
+mark add sys.cpu platform.processor() 
 echo  Welcome back!

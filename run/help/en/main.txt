@@ -23,6 +23,7 @@ Built in Commands with syntax:
     cat [path]              - show utf-8 file content
     cat16 [path]            - show utf-16 file content
     source [path]           - run moon_shell script
+    uname [flag]            - * system info
 
 More detial help reference about * commands you can find here:
     help [commmand]

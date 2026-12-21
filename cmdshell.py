@@ -8,8 +8,9 @@ last = maindir
 agrm = sys.argv[1:]
 alias_name = []
 alias_commands = []
-mark_name = []
-mark_comms = []
+mark_name = ["@version@"]
+mark_comms = ["'0.1'"]
+version = "0.1"
 
 def is_admin() -> bool:
     is_wine = False
@@ -233,13 +234,13 @@ def cmd(comm):
             print([False, err])
     return 0 
 
-msh_file(f"{maindir}/.mshrc")
-
 if agrm:
-    for i in agrm:
-        for j in i.split(" && "):
-            cmd(j)
+    cow = " ".join(agrm).split(" && ")
+    for i in cow:
+        cmd(i)
     sys.exit()
+
+msh_file(f"{maindir}/.mshrc")
 
 while True:
     if is_admin():

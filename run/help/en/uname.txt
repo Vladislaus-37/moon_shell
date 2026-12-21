@@ -1,0 +1,9 @@
+uname [flag]
+----------------------------------------
+
+[flag] - flag:
+ - -a   - all info about your system
+ - -v   - build version of your system
+ - -r   - release version of your system
+ - -msh - version of moonshell
+ - no flag - just name of platform

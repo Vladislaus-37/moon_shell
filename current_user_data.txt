@@ -1,3 +1,2 @@
+/home/vladislaus/Документы/GitHub/moon_shell
 /home/vladislaus
-/home/vladislaus
-/home/vladislaus/Документы/GitHub/moon_shell/run
